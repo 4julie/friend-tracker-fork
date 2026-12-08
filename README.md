@@ -61,11 +61,7 @@ Use these steps to install Friend Tracker Fork 1 in any Obsidian vault. You do n
 1. Open the [latest release](https://github.com/4julie/friend-tracker-fork/releases/latest) page.
 2. Under **Assets**, download `friend-tracker-fork-1.zip`.
    Do **not** download GitHub's automatically generated **Source code (zip)** file; it is the plugin source code, not the installable plugin.
-3. Open the Obsidian vault where you want to install the plugin.
-4. In Obsidian, open **Settings** and select **About**.
-5. Next to **Vault location**, select **Open** to reveal the vault folder in File Explorer or Finder.
-6. Open the `.obsidian` folder, then open (or create) the `plugins` folder.
-7. Extract `friend-tracker-fork-1.zip` into `.obsidian/plugins/`.
+3.Extract the downloaded zip file, `friend-tracker-fork-1.zip` into `.obsidian/plugins/`. (or create) the `plugins` folder, then extract into the new 'plugins' folder.
 8. Confirm that the extracted files are in this exact location:
 
    ```text
