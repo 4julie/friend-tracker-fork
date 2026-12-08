@@ -1,35 +1,41 @@
 name: Release Obsidian plugin
 
 on:
-    push:
-        tags:
-            - "*"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
-        permissions:
-            contents: write
-        steps:
-            - uses: actions/checkout@v3
+  release:
+    runs-on: ubuntu-latest
 
-            - name: Use Node.js
-              uses: actions/setup-node@v3
-              with:
-                  node-version: "18.x"
+    steps:
+      - uses: actions/checkout@v4
 
-            - name: Build plugin
-              run: |
-                  npm install
-                  npm run build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
 
-            - name: Create release
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              run: |
-                  tag="${GITHUB_REF#refs/tags/}"
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
 
-                  gh release create "$tag" \
-                    --title="$tag" \
-                    --draft \
-                    main.js manifest.json styles.css
+      - name: Package plugin
+        run: |
+          mkdir friend-tracker-fork-1
+          cp main.js manifest.json styles.css friend-tracker-fork-1/
+          zip -r friend-tracker-fork-1.zip friend-tracker-fork-1
+
+      - name: Publish GitHub release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes \
+            main.js manifest.json styles.css friend-tracker-fork-1.zip
