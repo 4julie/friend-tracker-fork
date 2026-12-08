@@ -6,6 +6,7 @@ export interface FriendTrackerSettings {
 	defaultSortDirection: "asc" | "desc";
 	relationshipTypes: string[];
 	defaultActiveTab: "notes" | "interactions" | "markdown";
+	openContactsInCustomView: boolean;
 }
 
 export interface Contact {
@@ -38,4 +39,5 @@ export const DEFAULT_SETTINGS: FriendTrackerSettings = {
 	defaultSortDirection: "asc",
 	relationshipTypes: ["family", "friend", "colleague", "pet"],
 	defaultActiveTab: "notes",
+	openContactsInCustomView: false,
 };

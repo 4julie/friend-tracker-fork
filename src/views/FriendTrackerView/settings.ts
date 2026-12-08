@@ -75,6 +75,20 @@ export class FriendTrackerSettingTab extends PluginSettingTab {
 			});
 
 		new Setting(containerEl)
+			.setName("Open contacts in Friend Tracker view")
+			.setDesc(
+				"Open contact files from the configured contacts folder in the Friend Tracker contact view instead of the Markdown editor"
+			)
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.openContactsInCustomView)
+					.onChange(async (value) => {
+						this.plugin.settings.openContactsInCustomView = value;
+						await this.plugin.saveSettings();
+					})
+			);
+
+		new Setting(containerEl)
 			.setName("Default sort")
 			.setDesc("Choose how contacts are sorted by default")
 			.addDropdown((dropdown) => {

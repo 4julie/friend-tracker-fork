@@ -1,4 +1,10 @@
-import { Plugin, Notice } from "obsidian";
+import {
+	MarkdownView,
+	Notice,
+	parseYaml,
+	Plugin,
+	TFile,
+} from "obsidian";
 import { FriendTrackerSettings, DEFAULT_SETTINGS } from "./types";
 import {
 	FriendTrackerView,
@@ -14,6 +20,7 @@ import { ContactOperations } from "@/services/ContactOperations";
 export default class FriendTracker extends Plugin {
 	settings: FriendTrackerSettings;
 	public contactOperations: ContactOperations;
+	private isRedirectingContactOpen = false;
 
 	async onload() {
 		await this.loadSettings();
@@ -36,6 +43,14 @@ export default class FriendTracker extends Plugin {
 			this.registerView(
 				VIEW_TYPE_CONTACT_PAGE,
 				(leaf) => new ContactPageView(leaf, this)
+			);
+
+			this.registerEvent(
+				this.app.workspace.on("file-open", (file) => {
+					if (file instanceof TFile) {
+						void this.openContactFileInCustomView(file);
+					}
+				})
 			);
 
 			// Add ribbon icon
@@ -74,6 +89,40 @@ export default class FriendTracker extends Plugin {
 		} catch (error) {
 			console.error("Friend Tracker failed to load:", error);
 			new Notice("Friend Tracker failed to load: " + error.message);
+		}
+	}
+
+	private async openContactFileInCustomView(file: TFile): Promise<void> {
+		if (
+			!this.settings.openContactsInCustomView ||
+			this.isRedirectingContactOpen ||
+			file.extension !== "md" ||
+			file.parent?.path !== this.settings.contactsFolder
+		) {
+			return;
+		}
+
+		const leaf = this.app.workspace.activeLeaf;
+		if (!leaf || !(leaf.view instanceof MarkdownView)) {
+			return;
+		}
+
+		const content = await this.app.vault.read(file);
+		const yamlMatch = content.match(/^---\n([\s\S]*?)\n---/);
+		const frontmatter = yamlMatch ? parseYaml(yamlMatch[1]) : null;
+		if (!frontmatter?.name || this.app.workspace.activeLeaf !== leaf) {
+			return;
+		}
+
+		this.isRedirectingContactOpen = true;
+		try {
+			await leaf.setViewState({
+				type: VIEW_TYPE_CONTACT_PAGE,
+				state: { filePath: file.path },
+				active: true,
+			});
+		} finally {
+			this.isRedirectingContactOpen = false;
 		}
 	}
 
