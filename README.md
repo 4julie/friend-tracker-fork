@@ -54,10 +54,32 @@ Friend Tracker helps implement these relationship-building practices in a simple
 
 ## Installation
 
-1. Open Obsidian Settings
-2. Go to Community Plugins and disable Safe Mode
-3. Click Browse and search for "Friend Tracker"
-4. Install the plugin and enable it
+### Install the latest release manually
+
+Use these steps to install Friend Tracker Fork 1 in any Obsidian vault. You do not need to install Node.js, Git, or any developer tools.
+
+1. Open the [latest release](https://github.com/4julie/friend-tracker-fork/releases/latest) page.
+2. Under **Assets**, download `friend-tracker-fork-1.zip`.
+   Do **not** download GitHub's automatically generated **Source code (zip)** file; it is the plugin source code, not the installable plugin.
+3. Open the Obsidian vault where you want to install the plugin.
+4. In Obsidian, open **Settings** and select **About**.
+5. Next to **Vault location**, select **Open** to reveal the vault folder in File Explorer or Finder.
+6. Open the `.obsidian` folder, then open (or create) the `plugins` folder.
+7. Extract `friend-tracker-fork-1.zip` into `.obsidian/plugins/`.
+8. Confirm that the extracted files are in this exact location:
+
+   ```text
+   <your-vault>/.obsidian/plugins/friend-tracker-fork-1/
+     main.js
+     manifest.json
+     styles.css
+   ```
+
+9. Return to Obsidian and reload the app. You can close and reopen Obsidian, or use **Settings → About → Reload app without saving**.
+10. Open **Settings → Community plugins**. If Restricted Mode is on, turn it off.
+11. Find **Friend Tracker Fork 1** and turn it on.
+
+To update later, repeat these steps with the ZIP from the latest release and replace the existing `friend-tracker-fork-1` folder. Your friend data stays in your vault's Markdown files and is not stored inside the plugin folder.
 
 ## Storage
 
