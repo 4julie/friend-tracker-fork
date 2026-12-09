@@ -137,7 +137,10 @@ export default class FriendTracker extends Plugin {
 			this.contactFilesOpeningInMarkdown.delete(file.path);
 		}, 2_000);
 
-		await this.app.workspace.openLinkText(file.path, "", true);
+		const leaf = this.app.workspace.getLeaf("tab");
+		await leaf.openFile(file, { active: true });
+		this.app.workspace.setActiveLeaf(leaf, { focus: true });
+		this.app.workspace.revealLeaf(leaf);
 	}
 
 	private async checkBirthdays() {
