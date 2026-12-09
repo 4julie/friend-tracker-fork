@@ -94,7 +94,7 @@ export default class FriendTracker extends Plugin {
 	}
 
 	private async openContactFileInCustomView(file: TFile): Promise<void> {
-		if (this.contactFilesOpeningInMarkdown.delete(file.path)) {
+		if (this.contactFilesOpeningInMarkdown.has(file.path)) {
 			return;
 		}
 
@@ -135,7 +135,7 @@ export default class FriendTracker extends Plugin {
 		this.contactFilesOpeningInMarkdown.add(file.path);
 		window.setTimeout(() => {
 			this.contactFilesOpeningInMarkdown.delete(file.path);
-		}, 1_000);
+		}, 2_000);
 
 		await this.app.workspace.openLinkText(file.path, "", true);
 	}
