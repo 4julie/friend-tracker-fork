@@ -21,6 +21,7 @@ export default class FriendTracker extends Plugin {
 	settings: FriendTrackerSettings;
 	public contactOperations: ContactOperations;
 	private isRedirectingContactOpen = false;
+	private contactFilesOpeningInMarkdown = new Set<string>();
 
 	async onload() {
 		await this.loadSettings();
@@ -93,6 +94,10 @@ export default class FriendTracker extends Plugin {
 	}
 
 	private async openContactFileInCustomView(file: TFile): Promise<void> {
+		if (this.contactFilesOpeningInMarkdown.delete(file.path)) {
+			return;
+		}
+
 		if (
 			!this.settings.openContactsInCustomView ||
 			this.isRedirectingContactOpen ||
@@ -124,6 +129,15 @@ export default class FriendTracker extends Plugin {
 		} finally {
 			this.isRedirectingContactOpen = false;
 		}
+	}
+
+	async openContactFileInMarkdownView(file: TFile): Promise<void> {
+		this.contactFilesOpeningInMarkdown.add(file.path);
+		window.setTimeout(() => {
+			this.contactFilesOpeningInMarkdown.delete(file.path);
+		}, 1_000);
+
+		await this.app.workspace.openLinkText(file.path, "", true);
 	}
 
 	private async checkBirthdays() {

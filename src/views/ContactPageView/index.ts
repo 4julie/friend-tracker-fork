@@ -709,7 +709,9 @@ export class ContactPageView extends ItemView {
 		});
 
 		editButton.addEventListener("click", () => {
-			this.app.workspace.openLinkText(this._file?.path || "", "", true);
+			if (this._file) {
+				void this.plugin.openContactFileInMarkdownView(this._file);
+			}
 		});
 
 		try {
